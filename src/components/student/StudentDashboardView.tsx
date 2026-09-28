@@ -156,7 +156,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({ onNa
             </div>
           ) : (
             <div className="space-y-1">
-              <div className="text-lg font-bold text-slate-900 tabular-nums">₦45,000.00</div>
+              <div className="text-lg font-bold text-slate-900 tabular-nums">₦30,000.00</div>
               <p className="text-xs text-slate-500">
                 Hostel fee pending. Pay via Remita TSA portal & submit receipt reference.
               </p>

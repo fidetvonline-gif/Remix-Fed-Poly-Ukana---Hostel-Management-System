@@ -157,36 +157,105 @@ export const HomeLandingView: React.FC<HomeLandingViewProps> = ({
           {hostels.map((hostel) => (
             <div
               key={hostel.id}
-              className="p-6 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-4 hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden space-y-4 hover:shadow-md transition-shadow"
             >
-              <div className="flex items-start justify-between gap-2">
+              {hostel.imageUrl && (
+                <div className="w-full h-48 bg-slate-100 overflow-hidden relative">
+                  <img
+                    src={hostel.imageUrl}
+                    alt={hostel.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute top-3 right-3">
+                    <Badge status={`${hostel.gender} Hall`} />
+                  </div>
+                </div>
+              )}
+
+              <div className="p-6 pt-0 space-y-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">{hostel.name}</h3>
                   <span className="text-xs text-slate-500 font-medium">{hostel.location}</span>
                 </div>
-                <Badge status={`${hostel.gender} Hall`} />
-              </div>
 
-              <p className="text-xs text-slate-600 leading-relaxed">{hostel.description}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{hostel.description}</p>
 
-              <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-lg text-xs">
-                <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-medium">Capacity</span>
-                  <span className="font-bold text-slate-900">{hostel.totalCapacity} Students</span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-medium">Rooms</span>
-                  <span className="font-bold text-slate-900">{hostel.numberOfRooms} Rooms</span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-medium">Session Fee</span>
-                  <span className="font-bold text-emerald-800 font-mono">
-                    ₦{hostel.feePerSession.toLocaleString()}
-                  </span>
+                <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-lg text-xs">
+                  <div>
+                    <span className="text-slate-500 block text-[10px] uppercase font-medium">Capacity</span>
+                    <span className="font-bold text-slate-900">{hostel.totalCapacity} Students</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[10px] uppercase font-medium">Rooms</span>
+                    <span className="font-bold text-slate-900">{hostel.numberOfRooms} Rooms (4 Bed/Room)</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[10px] uppercase font-medium">Session Fee</span>
+                    <span className="font-bold text-emerald-800 font-mono">
+                      ₦{hostel.feePerSession.toLocaleString()}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Official Hostel Photo Gallery */}
+      <section className="space-y-6 pt-4">
+        <div className="border-b border-slate-200 pb-3">
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <Building className="w-5 h-5 text-emerald-800" /> Campus Hostel Photo Gallery
+          </h2>
+          <p className="text-xs text-slate-600">
+            Official photographic views of the Federal Polytechnic Ukana student residential facilities
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+            <div className="h-56 bg-slate-100 overflow-hidden relative">
+              <img
+                src="https://cdn.corenexis.com/f/LW7d70nDYeH.jpg"
+                alt="Fed Poly Ukana Hostel View 1"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="p-4 text-xs font-semibold text-slate-800">
+              Main Campus Hostel Block View
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+            <div className="h-56 bg-slate-100 overflow-hidden relative">
+              <img
+                src="https://cdn.corenexis.com/f/I9N3RyDvx3d.jpg"
+                alt="Fed Poly Ukana Hostel View 2"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="p-4 text-xs font-semibold text-slate-800">
+              Residential Hall Quadrangle & Facilities
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+            <div className="h-56 bg-slate-100 overflow-hidden relative">
+              <img
+                src="https://cdn.corenexis.com/f/IZ9W316Wf7J.jpg"
+                alt="Fed Poly Ukana Hostel View 3"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="p-4 text-xs font-semibold text-slate-800">
+              Student Accommodation Surroundings
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -16,7 +16,7 @@ export const StudentPaymentView: React.FC<StudentPaymentViewProps> = ({ onNaviga
   const { profile } = current;
   const payment = store.getStudentPayment(profile.id);
 
-  const [amount] = useState(45000);
+  const [amount] = useState(30000);
   const [paymentReference, setPaymentReference] = useState(payment?.paymentReference || '');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export const StudentPaymentView: React.FC<StudentPaymentViewProps> = ({ onNaviga
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 bg-white rounded-xl border border-slate-200 text-xs space-y-1">
           <span className="text-slate-500 font-medium">Session Fee Standard</span>
-          <span className="text-lg font-bold text-slate-900 block tabular-nums">₦45,000.00</span>
+          <span className="text-lg font-bold text-slate-900 block tabular-nums">₦30,000.00</span>
           <span className="text-[10px] text-emerald-800 font-medium">Per Academic Session</span>
         </div>
 

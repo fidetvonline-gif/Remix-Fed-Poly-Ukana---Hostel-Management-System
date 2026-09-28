@@ -146,60 +146,34 @@ export const SEED_STUDENT_PROFILES: StudentProfile[] = [
 
 export const SEED_HOSTELS: Hostel[] = [
   {
-    id: 'hostel-male-a',
-    name: 'Male Hostel Block A (Ikot Akpaden)',
-    code: 'M-HST-A',
+    id: 'hostel-male-main',
+    name: 'Main Campus Male Hostel',
+    code: 'M-HST',
     gender: 'Male',
     location: 'Main Campus East Wing, Fed Poly Ukana',
-    description: 'Standard 4-bed spaces per room with study desks, wardrobe lockers, and ensuite bathroom facilities.',
+    description: 'Main campus residential hall with 22 rooms, standard 4-bed spaces per room, study desks, and ensuite facilities.',
     numberOfBlocks: 2,
-    numberOfRooms: 10,
-    totalCapacity: 40,
-    feePerSession: 45000,
+    numberOfRooms: 22,
+    totalCapacity: 88,
+    feePerSession: 30000,
     status: 'Active',
+    imageUrl: 'https://cdn.corenexis.com/f/LW7d70nDYeH.jpg',
     createdAt: '2025-01-15T10:00:00Z',
   },
   {
-    id: 'hostel-female-b',
-    name: 'Female Hostel Block B (Obio Akpa Hall)',
-    code: 'F-HST-B',
+    id: 'hostel-female-main',
+    name: 'Main Campus Female Hostel',
+    code: 'F-HST',
     gender: 'Female',
     location: 'Main Campus West Wing, Fed Poly Ukana',
-    description: 'Secured perimeter female hall with modern kitchenette, reading lounge, and 24/7 solar water heaters.',
+    description: 'Main campus secure female residential hall with 21 rooms, standard 4-bed spaces per room, reading lounge, and water heaters.',
     numberOfBlocks: 2,
-    numberOfRooms: 10,
-    totalCapacity: 40,
-    feePerSession: 45000,
+    numberOfRooms: 21,
+    totalCapacity: 84,
+    feePerSession: 30000,
     status: 'Active',
+    imageUrl: 'https://cdn.corenexis.com/f/LW7d70nDYeH.jpg',
     createdAt: '2025-01-15T10:00:00Z',
-  },
-  {
-    id: 'hostel-male-c',
-    name: 'Male Hostel Block C (Post-ND Wing)',
-    code: 'M-HST-C',
-    gender: 'Male',
-    location: 'North Campus Quadrangle',
-    description: 'Quiet study environment dedicated for final year ND II and HND students.',
-    numberOfBlocks: 1,
-    numberOfRooms: 5,
-    totalCapacity: 20,
-    feePerSession: 50000,
-    status: 'Active',
-    createdAt: '2025-02-10T10:00:00Z',
-  },
-  {
-    id: 'hostel-female-d',
-    name: 'Female Hostel Block D (Annex)',
-    code: 'F-HST-D',
-    gender: 'Female',
-    location: 'West Campus Gardens',
-    description: 'Serene housing facility with paved walkways and dedicated security outpost.',
-    numberOfBlocks: 1,
-    numberOfRooms: 5,
-    totalCapacity: 20,
-    feePerSession: 50000,
-    status: 'Active',
-    createdAt: '2025-02-10T10:00:00Z',
   }
 ];
 
@@ -210,15 +184,15 @@ const generateSeedRoomsAndBeds = () => {
 
   SEED_HOSTELS.forEach((hostel) => {
     for (let r = 1; r <= hostel.numberOfRooms; r++) {
-      const roomNumber = `${hostel.code.split('-')[0]}-${100 + r}`;
-      const block = r <= 5 ? 'Block A' : 'Block B';
-      const floor = r <= 5 ? 'Ground' : '1st Floor';
+      const roomNumber = `${hostel.code}-${100 + r}`;
+      const block = r <= Math.ceil(hostel.numberOfRooms / 2) ? 'Block A' : 'Block B';
+      const floor = r <= 10 ? 'Ground' : '1st Floor';
       const roomId = `room-${hostel.id}-${r}`;
 
       // Sample occupation count
       let occupied = 0;
-      if (hostel.id === 'hostel-male-a' && r === 1) occupied = 2; // Akpan & Effiong
-      if (hostel.id === 'hostel-female-b' && r === 1) occupied = 1; // Udoh
+      if (hostel.id === 'hostel-male-main' && r === 1) occupied = 2; // Akpan & Effiong
+      if (hostel.id === 'hostel-female-main' && r === 1) occupied = 1; // Udoh
 
       const roomStatus = occupied === 4 ? 'Full' : occupied > 0 ? 'Partially Occupied' : 'Available';
 
@@ -238,10 +212,10 @@ const generateSeedRoomsAndBeds = () => {
         let bedStatus: BedSpaceStatus = 'Available';
         let studentId: string | undefined = undefined;
 
-        if (hostel.id === 'hostel-male-a' && r === 1) {
+        if (hostel.id === 'hostel-male-main' && r === 1) {
           if (b === 1) { bedStatus = 'Occupied'; studentId = 'prof-student-1'; } // Akpan
           if (b === 2) { bedStatus = 'Occupied'; studentId = 'prof-student-3'; } // Effiong
-        } else if (hostel.id === 'hostel-female-b' && r === 1) {
+        } else if (hostel.id === 'hostel-female-main' && r === 1) {
           if (b === 1) { bedStatus = 'Occupied'; studentId = 'prof-student-2'; } // Udoh
         }
 
@@ -350,7 +324,7 @@ export const SEED_PAYMENTS: Payment[] = [
     id: 'pay-1',
     studentId: 'prof-student-1',
     academicSessionId: 'session-2025-2026',
-    amount: 45000,
+    amount: 30000,
     paymentReference: 'REMITA-9920148201',
     paymentDate: '2025-09-05T11:00:00Z',
     status: 'Verified',
@@ -362,7 +336,7 @@ export const SEED_PAYMENTS: Payment[] = [
     id: 'pay-2',
     studentId: 'prof-student-2',
     academicSessionId: 'session-2025-2026',
-    amount: 45000,
+    amount: 30000,
     paymentReference: 'REMITA-8849201923',
     paymentDate: '2025-09-06T13:15:00Z',
     status: 'Verified',
@@ -374,7 +348,7 @@ export const SEED_PAYMENTS: Payment[] = [
     id: 'pay-3',
     studentId: 'prof-student-3',
     academicSessionId: 'session-2025-2026',
-    amount: 45000,
+    amount: 30000,
     paymentReference: 'REMITA-7738291002',
     paymentDate: '2025-09-07T14:45:00Z',
     status: 'Verified',
@@ -386,7 +360,7 @@ export const SEED_PAYMENTS: Payment[] = [
     id: 'pay-4',
     studentId: 'prof-student-4',
     academicSessionId: 'session-2025-2026',
-    amount: 45000,
+    amount: 30000,
     paymentReference: 'REMITA-1029384756',
     paymentDate: '2025-09-10T10:00:00Z',
     status: 'Submitted',
@@ -399,8 +373,8 @@ export const SEED_MAINTENANCE: MaintenanceRequest[] = [
     id: 'maint-1',
     ticketNumber: 'MAINT-2025-001',
     studentId: 'prof-student-1',
-    hostelId: 'hostel-male-a',
-    roomId: 'room-hostel-male-a-1',
+    hostelId: 'hostel-male-main',
+    roomId: 'room-hostel-male-main-1',
     category: 'Plumbing',
     description: 'Ensuite bathroom washbasin tap is leaking persistently and causing water build up on floor.',
     priority: 'High',
@@ -412,8 +386,8 @@ export const SEED_MAINTENANCE: MaintenanceRequest[] = [
     id: 'maint-2',
     ticketNumber: 'MAINT-2025-002',
     studentId: 'prof-student-2',
-    hostelId: 'hostel-female-b',
-    roomId: 'room-hostel-female-b-1',
+    hostelId: 'hostel-female-main',
+    roomId: 'room-hostel-female-main-1',
     category: 'Electrical',
     description: 'Ceiling fan regulator knob is loose and operating at fixed maximum speed only.',
     priority: 'Medium',
@@ -426,8 +400,8 @@ export const SEED_MAINTENANCE: MaintenanceRequest[] = [
     id: 'maint-3',
     ticketNumber: 'MAINT-2025-003',
     studentId: 'prof-student-3',
-    hostelId: 'hostel-male-a',
-    roomId: 'room-hostel-male-a-1',
+    hostelId: 'hostel-male-main',
+    roomId: 'room-hostel-male-main-1',
     category: 'Furniture',
     description: 'Bed frame #2 right side wooden slat is cracked.',
     priority: 'Low',
